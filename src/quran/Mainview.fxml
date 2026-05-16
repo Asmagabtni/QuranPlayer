@@ -1,0 +1,168 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.shape.*?>
+<?import javafx.geometry.Insets?>
+<BorderPane xmlns:fx="http://javafx.com/fxml" fx:controller="quran.MainController" prefWidth="1100" prefHeight="720" stylesheets="@style/style.css" styleClass="root-pane">
+    <top>
+        <HBox styleClass="top-bar" spacing="16" alignment="CENTER_LEFT">
+            <Label styleClass="app-logo" text="*"/>
+            <VBox spacing="0" HBox.hgrow="ALWAYS">
+                <Label styleClass="app-title" text="Lecteur de Coran"/>
+                <Label styleClass="app-subtitle" text="Bismillah"/>
+            </VBox>
+            <HBox spacing="24" alignment="CENTER_RIGHT" style="-fx-padding: 0 24 0 0;">
+                <VBox alignment="CENTER" spacing="2"><Label styleClass="stat-val" fx:id="statLib" text="0"/><Label styleClass="stat-lbl" text="Sourates"/></VBox>
+                <VBox alignment="CENTER" spacing="2"><Label styleClass="stat-val" fx:id="statPlaylist" text="0"/><Label styleClass="stat-lbl" text="Playlist"/></VBox>
+                <VBox alignment="CENTER" spacing="2"><Label styleClass="stat-val" fx:id="statFavs" text="0"/><Label styleClass="stat-lbl" text="Favoris"/></VBox>
+                <VBox alignment="CENTER" spacing="2"><Label styleClass="stat-val" fx:id="statRecit" text="Mishary"/><Label styleClass="stat-lbl" text="Recitateur"/></VBox>
+            </HBox>
+        </HBox>
+    </top>
+    <left>
+        <VBox styleClass="sidebar" spacing="4" prefWidth="190">
+            <padding><Insets top="20" bottom="20" left="10" right="10"/></padding>
+            <Label styleClass="sidebar-section" text="NAVIGATION"/>
+            <Button fx:id="btnLibrary" styleClass="nav-btn, nav-active" text="Bibliotheque" maxWidth="Infinity" onAction="#onNavLibrary"/>
+            <Button fx:id="btnPlaylist" styleClass="nav-btn" text="Playlist" maxWidth="Infinity" onAction="#onNavPlaylist"/>
+            <Button fx:id="btnFavorites" styleClass="nav-btn" text="Favoris" maxWidth="Infinity" onAction="#onNavFavorites"/>
+            <Button fx:id="btnSearch" styleClass="nav-btn" text="Recherche" maxWidth="Infinity" onAction="#onNavSearch"/>
+            <Region VBox.vgrow="ALWAYS"/>
+            <Label styleClass="sidebar-section" text="PARAMETRES"/>
+            <Button fx:id="btnSettings" styleClass="nav-btn" text="Parametres" maxWidth="Infinity" onAction="#onNavSettings"/>
+            <VBox fx:id="nowPlayingPanel" styleClass="now-playing-panel" spacing="6">
+                <padding><Insets top="12" bottom="12" left="12" right="12"/></padding>
+                <Label styleClass="np-label" text="EN LECTURE"/>
+                <Label fx:id="npNumero" styleClass="np-numero" text="--"/>
+                <Label fx:id="npSourate" styleClass="np-sourate" text="--" wrapText="true"/>
+                <Label fx:id="npRecit" styleClass="np-recit" text="--"/>
+                <HBox spacing="8"><Label styleClass="np-meta" text="Versets:"/><Label fx:id="npVersets" styleClass="np-meta" text="--"/></HBox>
+                <HBox spacing="8"><Label styleClass="np-meta" text="Duree:"/><Label fx:id="npDuree" styleClass="np-meta" text="--"/></HBox>
+                <StackPane alignment="CENTER" prefHeight="70">
+                    <Circle radius="28" styleClass="arc-bg"/>
+                    <Arc fx:id="progressArc" radiusX="28" radiusY="28" startAngle="90" length="0" type="OPEN" styleClass="arc-fg" strokeWidth="5" fill="transparent"/>
+                    <Label fx:id="arcPercent" styleClass="arc-pct" text="0%"/>
+                </StackPane>
+            </VBox>
+        </VBox>
+    </left>
+    <center>
+        <StackPane fx:id="contentArea" styleClass="content-area">
+            <Pane fx:id="libraryPane" visible="true">
+                <VBox spacing="12" prefWidth="850" prefHeight="580">
+                    <padding><Insets top="20" right="20" bottom="10" left="20"/></padding>
+                    <Label styleClass="pane-title" text="Bibliotheque des Sourates"/>
+                    <HBox spacing="10" alignment="CENTER_LEFT">
+                        <TextField fx:id="searchField" promptText="Rechercher par nom..." styleClass="search-tf" prefWidth="240"/>
+                        <ComboBox fx:id="recitFilterBox" promptText="Recitateur" prefWidth="180" styleClass="combo"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Label fx:id="lblTotalSourates" styleClass="badge-label" text="0 sourates"/>
+                        <Button styleClass="btn-primary" text="Lire" onAction="#onPlaySelected"/>
+                        <Button styleClass="btn-gold" text="Favori" onAction="#onFavSelected"/>
+                        <Button fx:id="btnAddToPlaylist" styleClass="btn-secondary" text="Playlist" onAction="#onAddToPlaylist"/>
+                    </HBox>
+                    <TableView fx:id="tableView" VBox.vgrow="ALWAYS" styleClass="quran-table">
+                        <columns>
+                            <TableColumn fx:id="colNumero" text="N" prefWidth="50" style="-fx-alignment: CENTER;"/>
+                            <TableColumn fx:id="colNom" text="Sourate" prefWidth="190"/>
+                            <TableColumn fx:id="colVersets" text="Versets" prefWidth="80" style="-fx-alignment: CENTER;"/>
+                            <TableColumn fx:id="colRecitateur" text="Recitateur" prefWidth="170"/>
+                            <TableColumn fx:id="colDuree" text="Duree" prefWidth="100" style="-fx-alignment: CENTER;"/>
+                        </columns>
+                    </TableView>
+                </VBox>
+            </Pane>
+            <Pane fx:id="playlistPane" visible="false">
+                <VBox spacing="12" prefWidth="850">
+                    <padding><Insets top="20" right="20" bottom="10" left="20"/></padding>
+                    <Label styleClass="pane-title" text="Ma Playlist"/>
+                    <HBox spacing="10" alignment="CENTER_LEFT">
+                        <Button fx:id="btnShuffleToggle" styleClass="btn-secondary" text="Sequentiel" onAction="#onShuffleToggle"/>
+                        <Button styleClass="btn-secondary" text="Supprimer" onAction="#onRemoveFromPlaylist"/>
+                        <Button fx:id="btnClearPlaylist" styleClass="btn-danger" text="Vider" onAction="#onClearPlaylist"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Label fx:id="lblPlaylistCount" styleClass="badge-label" text="0 sourate(s)"/>
+                    </HBox>
+                    <ListView fx:id="playlistView" VBox.vgrow="ALWAYS" styleClass="sourate-list" prefHeight="460"/>
+                </VBox>
+            </Pane>
+            <Pane fx:id="favoritesPane" visible="false">
+                <VBox spacing="12" prefWidth="850">
+                    <padding><Insets top="20" right="20" bottom="10" left="20"/></padding>
+                    <HBox alignment="CENTER_LEFT" spacing="12">
+                        <Label styleClass="pane-title" text="Mes Favoris"/>
+                        <Label fx:id="lblFavCount" styleClass="badge-label" text="0 favori(s)"/>
+                    </HBox>
+                    <Label styleClass="pane-hint" text="Double-clic pour lire"/>
+                    <ListView fx:id="favoritesView" VBox.vgrow="ALWAYS" styleClass="sourate-list" prefHeight="480"/>
+                </VBox>
+            </Pane>
+            <Pane fx:id="searchPane" visible="false">
+                <VBox spacing="14" prefWidth="850">
+                    <padding><Insets top="20" right="20" bottom="10" left="20"/></padding>
+                    <Label styleClass="pane-title" text="Recherche"/>
+                    <HBox spacing="10" alignment="CENTER_LEFT">
+                        <TextField fx:id="searchPaneField" promptText="Nom d une sourate..." styleClass="search-tf" prefWidth="340"/>
+                        <Label fx:id="lblSearchCount" styleClass="badge-label" text="0 resultat(s)"/>
+                    </HBox>
+                    <ListView fx:id="searchResults" VBox.vgrow="ALWAYS" styleClass="sourate-list" prefHeight="460"/>
+                </VBox>
+            </Pane>
+            <Pane fx:id="settingsPane" visible="false">
+                <VBox spacing="20" prefWidth="650">
+                    <padding><Insets top="20" right="40" bottom="20" left="20"/></padding>
+                    <Label styleClass="pane-title" text="Parametres"/>
+                    <VBox styleClass="settings-card" spacing="10">
+                        <padding><Insets topRightBottomLeft="16"/></padding>
+                        <Label styleClass="settings-section-title" text="Recitateur par defaut"/>
+                        <HBox spacing="12" alignment="CENTER_LEFT">
+                            <ComboBox fx:id="defaultRecitBox" prefWidth="220" styleClass="combo"/>
+                            <Button styleClass="btn-gold" text="Appliquer" onAction="#onApplyRecit"/>
+                        </HBox>
+                    </VBox>
+                    <VBox styleClass="settings-card" spacing="10">
+                        <padding><Insets topRightBottomLeft="16"/></padding>
+                        <Label styleClass="settings-section-title" text="Apparence"/>
+                        <ToggleButton fx:id="darkModeToggle" styleClass="btn-secondary" text="Mode sombre" onAction="#onToggleDark"/>
+                    </VBox>
+                    <VBox styleClass="settings-card" spacing="6">
+                        <padding><Insets topRightBottomLeft="16"/></padding>
+                        <Label styleClass="settings-section-title" text="A propos"/>
+                        <Label styleClass="settings-hint" text="Lecteur de Coran v2.0 JavaFX"/>
+                    </VBox>
+                </VBox>
+            </Pane>
+        </StackPane>
+    </center>
+    <bottom>
+        <VBox styleClass="player-bar">
+            <HBox spacing="12" alignment="CENTER">
+                <padding><Insets top="8" left="20" right="20"/></padding>
+                <Label fx:id="lblTimeLabel" styleClass="time-lbl" text="00:00 / 00:00" minWidth="140"/>
+                <Slider fx:id="progressSlider" HBox.hgrow="ALWAYS" min="0" max="100" value="0" styleClass="progress-slider"/>
+                <ProgressBar fx:id="progressBar" prefWidth="0" prefHeight="0" progress="0" managed="false"/>
+            </HBox>
+            <HBox spacing="0" alignment="CENTER">
+                <padding><Insets top="4" bottom="14" left="20" right="20"/></padding>
+                <VBox spacing="2" HBox.hgrow="ALWAYS" alignment="CENTER_LEFT">
+                    <Label fx:id="lblCurrentSourate" styleClass="player-title" text="Selectionnez une sourate"/>
+                    <HBox spacing="10">
+                        <Label fx:id="lblCurrentRecit" styleClass="player-meta" text="--"/>
+                        <Label styleClass="player-sep" text="."/>
+                        <Label fx:id="lblCurrentVersets" styleClass="player-meta" text="--"/>
+                    </HBox>
+                </VBox>
+                <HBox spacing="10" alignment="CENTER" minWidth="280">
+                    <Button fx:id="btnPrev" styleClass="ctrl-btn" text="PREV" onAction="#onPrev"/>
+                    <Button fx:id="btnPlayPause" styleClass="ctrl-btn-main" text="PLAY" onAction="#onPlayPause"/>
+                    <Button fx:id="btnNext" styleClass="ctrl-btn" text="NEXT" onAction="#onNext"/>
+                </HBox>
+                <HBox spacing="10" alignment="CENTER_RIGHT" HBox.hgrow="ALWAYS">
+                    <Circle fx:id="statusDot" radius="6" fill="#9E9E9E"/>
+                    <Label fx:id="lblStatus" styleClass="status-lbl" text="Arrete"/>
+                    <Button fx:id="btnFavToggle" styleClass="fav-btn" text="FAV" onAction="#onFavToggle"/>
+                </HBox>
+            </HBox>
+        </VBox>
+    </bottom>
+</BorderPane>
