@@ -12,7 +12,7 @@ public class LecteurQuran {
     public LecteurQuran() {
         this.bibliotheque = new LinkedHashMap<>();
         this.playlist     = new Playlist("Ma Playlist");
-        chargerDepuisFichier("resources/quran.data/sourates.txt");
+        chargerDepuisFichier("resources/quran/data/sourates.txt");
     }
 
     public void chargerDepuisFichier(String chemin) {

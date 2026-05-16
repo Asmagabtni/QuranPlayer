@@ -401,3 +401,73 @@
     -fx-background-color: transparent;
     -fx-padding: 0;
 }
+
+/* ── LIGHT MODE OVERRIDES ────────────────────────────────────── */
+.light-mode {
+    -fx-background-color: #f0f2f5;
+}
+.light-mode .top-bar {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #d0d7de;
+}
+.light-mode .sidebar {
+    -fx-background-color: #f6f8fa;
+    -fx-border-color: #d0d7de;
+}
+.light-mode .nav-btn {
+    -fx-text-fill: #24292f;
+}
+.light-mode .nav-btn:hover {
+    -fx-background-color: #ebeff2;
+}
+.light-mode .nav-btn.nav-active {
+    -fx-background-color: #ffffff;
+}
+.light-mode .content-area {
+    -fx-background-color: #ffffff;
+}
+.light-mode .pane-title {
+    -fx-text-fill: #24292f;
+}
+.light-mode .quran-table {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #d0d7de;
+}
+.light-mode .quran-table .column-header-background,
+.light-mode .quran-table .column-header {
+    -fx-background-color: #f6f8fa;
+}
+.light-mode .quran-table .table-row-cell {
+    -fx-text-fill: #24292f;
+    -fx-border-color: #f0f2f5;
+}
+.light-mode .quran-table .table-row-cell:odd {
+    -fx-background-color: #fafbfc;
+}
+.light-mode .quran-table .table-row-cell:even {
+    -fx-background-color: #ffffff;
+}
+.light-mode .player-bar {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #d0d7de;
+}
+.light-mode .player-title {
+    -fx-text-fill: #24292f;
+}
+.light-mode .settings-card {
+    -fx-background-color: #f6f8fa;
+    -fx-border-color: #d0d7de;
+}
+.light-mode .search-tf {
+    -fx-background-color: #ffffff;
+    -fx-text-fill: #24292f;
+    -fx-border-color: #d0d7de;
+}
+.light-mode .sourate-list {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #d0d7de;
+}
+.light-mode .sourate-list .list-cell {
+    -fx-text-fill: #24292f;
+    -fx-border-color: #f0f2f5;
+}

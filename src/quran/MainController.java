@@ -11,6 +11,7 @@ import javafx.scene.paint.Color;
 import javafx.scene.shape.*;
 import javafx.util.Duration;
 
+import javafx.scene.Scene;
 import java.net.URL;
 import java.util.*;
 
@@ -263,6 +264,15 @@ public class MainController implements Initializable {
         isDark = !isDark;
         if (darkModeToggle != null)
             darkModeToggle.setText(isDark ? "Mode clair" : "Mode sombre");
+        
+        Scene scene = libraryPane.getScene();
+        if (scene != null) {
+            if (isDark) {
+                scene.getRoot().getStyleClass().remove("light-mode");
+            } else {
+                scene.getRoot().getStyleClass().add("light-mode");
+            }
+        }
         showInfo(isDark ? "Mode sombre activé." : "Mode clair activé.");
     }
 
